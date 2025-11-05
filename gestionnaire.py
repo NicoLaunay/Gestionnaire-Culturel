@@ -13,14 +13,50 @@ def stats_menu(database: str):
         print("""Voulez-vous :
 - Nb. jeux total            [1]
 - Nb. jeux joués/non joués  [2]
+- Nb. par genres [inactif]  [3]
+- FILTRER                   [4]
 - RETOUR                    [x]""")
         match input():
             case "1":
                 print(count_games(database))
-                input('ENTREE pour retourner au menu')
+                input('\nENTREE pour retourner au menu')
             case "2":
                 print(count_played(database))
-                input('ENTREE pour retourner au menu')
+                input('\nENTREE pour retourner au menu')
+            case "3":
+                pass
+                input('\nENTREE pour retourner au menu')
+            case "4":
+                filters_menu(database)
+            case "x":
+                break
+            case _:
+                input("""Désolé, commande invalide
+ENTREE pour continuer""")
+
+
+def filters_menu(database: str):
+    """
+    Shows stats menu and redirects to functions
+    """
+    while True:
+        os.system('cls')
+
+        print("""Filtrer par :
+- Genres            [1]
+- Années            [2]
+- Plateforme        [3]
+- RETOUR            [x]""")
+        match input():
+            case "1":
+                print(filter_games(database, "genre"))
+                input('\nENTREE pour retourner au menu')
+            case "2":
+                print(filter_games(database, "year"))
+                input('\nENTREE pour retourner au menu')
+            case "3":
+                print(filter_games(database, "platform"))
+                input('\nENTREE pour retourner au menu')
             case "x":
                 break
             case _:
@@ -68,11 +104,11 @@ def menu(database: str):
             case "1":
                 add_game(database)
             case "2":
-                print(print_games(database))
-                input('ENTREE pour retourner au menu')
+                print_games(database)
+                input('\nENTREE pour retourner au menu')
             case "3":
                 print(search_game(database))
-                input('ENTREE pour retourner au menu')
+                input('\nENTREE pour retourner au menu')
             case "4":
                 delete_game(database)
             case "5":

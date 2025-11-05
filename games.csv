@@ -1,3 +1,6 @@
-title,genre,PC,PS,Xbox,Nintendo,year,played
-Animal Crossing,Simulation,no,no,no,yes,2019,no
-Borderlands 4,Shooter-looter,yes,yes,yes,yes,2025,yes
+title,genre,pc,ps,xbox,nintendo,year,played
+borderlands 4,shooter,yes,yes,yes,yes,2025,yes
+skyrim,rpg,yes,yes,yes,yes,2011,yes
+potion craft,simulation,yes,no,no,yes,2020,yes
+hollow knight silksong,platformer,yes,yes,yes,yes,2025,yes
+borderlands 2,shooter-looter,yes,yes,yes,no,2015,yes
