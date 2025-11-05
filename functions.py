@@ -4,7 +4,7 @@ import os
 HEADERS = ["title", "genre", "pc", "ps", "xbox", "nintendo", "year", "played"]
 
 def save_csv(data: dict):
-    with open("games.csv", "w", encoding='utf-8') as file:
+    with open("games.csv", "w", encoding='utf-8', newline='') as file:
         writer = csv.DictWriter(file, fieldnames=HEADERS)
         writer.writeheader()
         writer.writerows(data)
@@ -39,14 +39,19 @@ def add_game(path: str):
     """
     os.system('cls')
 
-    name = input("Titre du jeu: ").lower()
-    genre = input("Genre du jeu: ").lower()
+    name = input("Titre du jeu: ").lower() or "-"
+    genre = input("Genre du jeu: ").lower() or "-"
     year = input("Année de sortie du jeu: ")
-    pc = "yes" if input("Le jeu est-il disponible sur PC ? (oui/non): ") == "oui" else "no"
-    ps = "yes" if input("Le jeu est-il disponible sur Playstation ? (oui/non): ") == "oui" else "no"
-    xbox = "yes" if input("Le jeu est-il disponible sur Xbox ? (oui/non): ") == "oui" else "no"
-    nintendo = "yes" if input("Le jeu est-il disponible sur console Nintendo ? (oui/non): ") == "oui" else "no"
-    played = "yes" if input("Avez-vous joué à ce jeu ? (oui/non): ") == "oui" else "no"
+    pc = "yes" if input("Le jeu est-il disponible sur PC ? (oui/NON): ") == "oui" else "no"
+    ps = "yes" if input("Le jeu est-il disponible sur Playstation ? (oui/NON): ") == "oui" else "no"
+    xbox = "yes" if input("Le jeu est-il disponible sur Xbox ? (oui/NON): ") == "oui" else "no"
+    nintendo = "yes" if input("Le jeu est-il disponible sur console Nintendo ? (oui/NON): ") == "oui" else "no"
+    played = "yes" if input("Avez-vous joué à ce jeu ? (oui/NON): ") == "oui" else "no"
+
+    if year and year.isdigit():     # Controls if year input is actually a number
+        year = int(year)
+    else:
+        year = 0
 
     with open(path, "a", encoding='utf-8', newline='') as file:
         file.write(f"{name},{genre},{pc},{ps},{xbox},{nintendo},{year},{played}\n")
